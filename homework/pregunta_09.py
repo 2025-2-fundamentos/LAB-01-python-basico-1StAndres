@@ -24,3 +24,14 @@ def pregunta_09():
      'jjj': 18}}
 
     """
+    with open("files/input/data.csv", "r") as file:
+        key_counts = {}
+        for line in file:
+            dict_entries = line.split("\t")[4].split(",")
+            for entry in dict_entries:
+                key = entry.split(":")[0]
+                if key in key_counts:
+                    key_counts[key] += 1
+                else:
+                    key_counts[key] = 1
+    return key_counts

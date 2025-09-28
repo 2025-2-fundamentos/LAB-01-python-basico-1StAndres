@@ -25,3 +25,14 @@ def pregunta_07():
      (9, ['A', 'B', 'E', 'A', 'A', 'C'])]
 
     """
+    with open("files/input/data.csv", "r") as file:
+        col2_dict = {}
+        for line in file:
+            parts = line.split("\t")
+            letter = parts[0]
+            number = int(parts[1])
+            if number in col2_dict:
+                col2_dict[number].append(letter)
+            else:
+                col2_dict[number] = [letter]
+    return sorted((num, letters) for num, letters in col2_dict.items())

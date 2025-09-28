@@ -15,3 +15,17 @@ def pregunta_12():
     {'A': 177, 'B': 187, 'C': 114, 'D': 136, 'E': 324}
 
     """
+    with open("files/input/data.csv", "r") as file:
+        col1_col5_sum = {}
+        for line in file:
+            parts = line.strip().split("\t")
+            if len(parts) < 5:
+                continue
+            letter = parts[0]
+            col5_numbers = [int(x.split(":")[1]) for x in parts[4].split(",") if ":" in x]
+            col5_sum = sum(col5_numbers)
+            if letter in col1_col5_sum:
+                col1_col5_sum[letter] += col5_sum
+            else:
+                col1_col5_sum[letter] = col5_sum
+    return col1_col5_sum

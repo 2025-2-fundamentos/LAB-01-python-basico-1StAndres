@@ -16,3 +16,15 @@ def pregunta_11():
 
 
     """
+    with open("files/input/data.csv", "r") as file:
+        letter_sums = {}
+        for line in file:
+            parts = line.strip().split("\t")
+            number = int(parts[1])
+            letters = parts[3].split(",")
+            for letter in letters:
+                if letter in letter_sums:
+                    letter_sums[letter] += number
+                else:
+                    letter_sums[letter] = number
+    return dict(sorted(letter_sums.items()))
