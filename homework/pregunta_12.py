@@ -29,3 +29,4 @@ def pregunta_12():
             else:
                 col1_col5_sum[letter] = col5_sum
     return col1_col5_sum
+
